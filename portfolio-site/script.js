@@ -163,6 +163,24 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   document.addEventListener('scroll', () => preview.classList.remove('is-on'), true);
 }
 
+/* Track switch: filter the work list by what the visitor is hiring for, and remember the choice */
+{
+  const rows = [...document.querySelectorAll('#projectGrid .mission')];
+  rows.forEach((row, i) => { row.dataset.track = siteContent.projects[i].track || ''; });
+  const buttons = [...document.querySelectorAll('.track-switch button')];
+  const setTrack = (track, save) => {
+    if (!buttons.some(b => b.dataset.track === track)) track = 'all';
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.track === track)));
+    let shown = 0;
+    rows.forEach(row => { const on = track === 'all' || row.dataset.track === track; row.hidden = !on; if (on) shown++; });
+    $('#trackCount').textContent = track === 'all' ? '' : `${shown} of ${rows.length} projects`;
+    if (save) { try { localStorage.setItem('fri-track', track); } catch {} }
+  };
+  buttons.forEach(b => b.addEventListener('click', () => setTrack(b.dataset.track, true)));
+  let saved = 'all';
+  try { saved = localStorage.getItem('fri-track') || 'all'; } catch {}
+  setTrack(saved, false);
+}
 
 // Structured data: the Selected Work projects as a list of CreativeWork, from the same content
 const SITE_URL = 'https://thelegokid4455.github.io/FRI-Portfolio-Website/';
@@ -197,14 +215,18 @@ $('#gameGallery').innerHTML = siteContent.games.map(game => {
     <span class="shot-count" aria-hidden="true">1 / ${count}</span>` : '';
   return `<article class="game">
     <div class="game-media">
+      ${game.year ? `<span class="game-year">${esc(game.year)}</span>` : ''}
+      ${game.award ? `<span class="game-award">Award</span>` : ''}
       <a class="game-shots" href="${esc(game.url)}" ${external} tabindex="-1" aria-hidden="true">${shots}</a>
       ${controls}
     </div>
     <h3 class="game-title"><a href="${esc(game.url)}" ${external}>${esc(game.title)}</a></h3>
     ${game.genre || game.status ? `<p class="game-meta">${[game.genre, game.status].filter(Boolean).map(esc).join(' · ')}</p>` : ''}
+    ${game.event ? `<p class="game-event">${esc(game.event)}</p>` : ''}
+    ${game.award ? `<p class="game-award-text"><strong>Award:</strong> ${esc(game.award)}</p>` : ''}
     ${game.tagline ? `<p class="game-tagline">${esc(game.tagline)}</p>` : ''}
     ${game.with && game.with.length ? `<p class="game-credits">With ${game.with.map(esc).join(', ')}</p>` : ''}
-    <p class="game-links"><a href="${esc(game.url)}" ${external}>itch.io</a>${game.video ? ` · <a href="${esc(game.video)}" ${external}>Trailer</a>` : ''}</p>
+    <p class="game-links"><a href="${esc(game.url)}" ${external}>${esc(game.linkLabel || 'itch.io')}</a>${game.video ? ` · <a href="${esc(game.video)}" ${external}>Trailer</a>` : ''}</p>
   </article>`;
 }).join('');
 
@@ -252,6 +274,7 @@ $('#experienceTimeline').innerHTML = siteContent.experience.map(item => `
       <h3>${esc(item.role)}</h3>
       <p class="job-company">${esc(item.company)}</p>
       <p>${esc(item.description)}</p>
+      ${item.link ? `<p class="job-link"><a href="${esc(item.link.href)}">${esc(item.link.label)} →</a></p>` : ''}
     </div>
   </li>
 `).join('');
@@ -262,6 +285,40 @@ document.querySelectorAll('.job-logo img').forEach(img => {
   if (img.complete && img.naturalWidth === 0) fail();
   else img.addEventListener('error', fail);
 });
+
+/* Now */
+$('#nowList').innerHTML = (siteContent.now || []).map(item => `
+  <li class="now-item">
+    <p class="now-label">${esc(item.label)}</p>
+    <h4>${item.url ? `<a href="${esc(item.url)}" ${external}>${esc(item.title)} ↗</a>` : esc(item.title)}</h4>
+    <p>${esc(item.text)}</p>
+  </li>
+`).join('');
+
+/* Faculty tools: the exam timer gets a station-rotation ring */
+const ring = (n) => {
+  const pts = Array.from({length: n}, (_, i) => {
+    const a = (i / n) * Math.PI * 2 - Math.PI / 2;
+    return [60 + Math.cos(a) * 44, 60 + Math.sin(a) * 44];
+  });
+  return `<svg class="tool-ring" viewBox="0 0 120 120" role="img" aria-label="${n} exam stations in a rotation">
+    <circle cx="60" cy="60" r="44" class="ring-track"/>
+    <circle cx="60" cy="60" r="44" class="ring-run" pathLength="100"/>
+    ${pts.map(([x, y], i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" class="ring-st" style="--i:${i}"/><text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" class="ring-num">${i + 1}</text>`).join('')}
+    <text x="60" y="58" class="ring-big">${n}</text><text x="60" y="72" class="ring-small">stations</text>
+  </svg>`;
+};
+$('#toolsGrid').innerHTML = (siteContent.tools || []).map((tool, i) => `
+  <article class="tool${tool.ring ? ' tool-wide' : ''}">
+    ${tool.ring ? ring(tool.ring) : ''}
+    <div class="tool-body">
+      <p class="tool-tag"><span class="tool-num">${String(i + 1).padStart(2, '0')}</span> ${esc(tool.tag)}</p>
+      <h3>${esc(tool.title)}</h3>
+      <p>${esc(tool.text)}</p>
+      <p class="tool-since">${esc(tool.since)}</p>
+    </div>
+  </article>
+`).join('');
 
 /* About */
 $('#skillsPanel').innerHTML = siteContent.skills.map(([name, desc]) => `
@@ -275,6 +332,28 @@ $('#facts').innerHTML = siteContent.facts.map(([label, value]) => `
 $('#contactLinks').innerHTML = siteContent.contact.map(link => `
   <li><a href="${esc(link.url)}" ${external}>${esc(link.label)} ↗</a></li>
 `).join('');
+
+// Quick contact: copy the address, or open WhatsApp
+const wa = siteContent.whatsapp;
+if (wa) {
+  $('#contactWa').href = wa.url;
+  $('#contactWa').textContent = `WhatsApp ${wa.display}`;
+} else $('#contactWa').remove();
+$('#copyEmail').addEventListener('click', async () => {
+  const status = $('#copyStatus');
+  try {
+    await navigator.clipboard.writeText(siteContent.email);
+    status.textContent = 'Email address copied.';
+  } catch {
+    // Clipboard blocked: select the address so it can be copied by hand
+    const range = document.createRange();
+    range.selectNodeContents($('#contactEmail'));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    status.textContent = 'Press Ctrl+C (or ⌘C) to copy the selected address.';
+  }
+  clearTimeout(status._t);
+  status._t = setTimeout(() => { status.textContent = ''; }, 4000);
+});
 
 /* Contact form: sends to the Apps Script web app, or falls back to the visitor's email app */
 const form = $('#inquiryForm');
@@ -433,14 +512,14 @@ document.documentElement.classList.add('paged');
 pager.hidden = false;
 
 const counts = {
-  services: `${siteContent.services.length} kinds of work`,
+  services: `Services & how I work`,
   work: `${siteContent.projects.length} projects`,
   games: `${siteContent.games.length} games`,
   art: 'Illustration, 3D & sketches',
-  process: `${siteContent.process.length} steps`,
+  tools: `${siteContent.tools.length} tools for a medical faculty`,
   experience: `${siteContent.experience.length} roles`,
   about: 'Skills & background',
-  contact: 'Email & links'
+  contact: 'Email, WhatsApp & links'
 };
 $('#tour').innerHTML = `<p class="tour-label">Jump to</p><div class="tour-links">${panels.slice(1).map((panel, i) => `
   <a class="tour-link" href="#${panel.id}"><span class="tour-num">${String(i + 1).padStart(2, '0')}</span><strong>${esc(panel.dataset.title)}</strong><small>${esc(counts[panel.id] || '')}</small></a>

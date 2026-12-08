@@ -81,7 +81,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261208-2">
+  <link rel="stylesheet" href="styles.css?v=20261208-3">
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to work</a>
@@ -92,9 +92,9 @@
         <a href="#home">Home</a>
         <a href="#services">What I do</a>
         <a href="#work">Work</a>
+        <a href="#tools">Faculty tools</a>
         <a href="#games">Games</a>
         <a href="#art">Art &amp; 3D</a>
-        <a href="#process">Process</a>
         <a href="#experience">Experience</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
@@ -157,6 +157,8 @@
           <p>Four kinds of work I take on, who each is for, and a project where I've already done it.</p>
         </header>
         <div class="services" id="servicesGrid"></div>
+        <h3 class="sub-head sub-head-big">How I work: from the first call to a build you can test</h3>
+        <ol class="process" id="processSteps"></ol>
       </div>
     </section>
 
@@ -166,13 +168,30 @@
           <div><p class="label">Selected work</p><h2>Simulators, VR and games, from client work to my own studio</h2></div>
           <p>Each entry says who it was built for, and its status where that's confirmed. Pick one to open its case study.</p>
         </header>
+        <div class="track-switch" role="group" aria-labelledby="trackLabel">
+          <span class="track-label" id="trackLabel">What are you hiring for?</span>
+          <button type="button" data-track="all" aria-pressed="true">All</button>
+          <button type="button" data-track="sim" aria-pressed="false">Simulation &amp; XR</button>
+          <button type="button" data-track="game" aria-pressed="false">Games</button>
+          <span class="track-count" id="trackCount" role="status"></span>
+        </div>
         <div class="projects" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="tools" data-title="Faculty tools">
+      <div class="section wrap">
+        <header class="section-head" data-num="03">
+          <div><p class="label">Faculty tools · Universitas Negeri Makassar</p><h2>Software a medical faculty runs its exams and records on</h2></div>
+          <p>Since October 2024 I've built the tools the Faculty of Medicine uses every year: exam timers, a competency e-portfolio, a single-sign-on portal and Google Workspace automations.</p>
+        </header>
+        <div class="tools" id="toolsGrid"></div>
       </div>
     </section>
 
     <section class="panel" id="games" data-title="Games">
       <div class="section wrap">
-        <header class="section-head" data-num="03">
+        <header class="section-head" data-num="04">
           <div><p class="label">Games &amp; prototypes</p><h2 id="gamesTitle">Games from jams, side projects and team releases</h2></div>
           <p>Use the arrows on a thumbnail to flip through screenshots. The title opens the game's itch.io page.</p>
         </header>
@@ -183,7 +202,7 @@
 
     <section class="panel" id="art" data-title="Art & 3D">
       <div class="section wrap">
-        <header class="section-head" data-num="04">
+        <header class="section-head" data-num="05">
           <div><p class="label">Art &amp; 3D</p><h2>I draw and model too, so I speak artists' language</h2></div>
           <p>Models, game art and experiments live on Sketchfab and Instagram.</p>
         </header>
@@ -204,22 +223,15 @@
       </div>
     </section>
 
-    <section class="panel" id="process" data-title="Process">
-      <div class="section wrap">
-        <header class="section-head" data-num="05">
-          <div><p class="label">How I work</p><h2>From the first call to a build you can test</h2></div>
-          <p>What working together looks like, step by step.</p>
-        </header>
-        <ol class="process" id="processSteps"></ol>
-      </div>
-    </section>
-
     <section class="panel" id="experience" data-title="Experience">
       <div class="section wrap has-deco">
         <img class="deco deco-robot" src="assets/art/robot-sketch.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1200" height="1200">
         <header class="section-head" data-num="06">
           <div><p class="label">Experience</p><h2>Unity work since 2021, across studios, simulators and a university</h2></div>
         </header>
+        <h3 class="sub-head">Now</h3>
+        <ul class="now" id="nowList"></ul>
+        <h3 class="sub-head">Experience</h3>
         <ol class="timeline" id="experienceTimeline"></ol>
       </div>
     </section>
@@ -310,8 +322,10 @@
             <div class="form-result" id="formResult" role="status" aria-live="polite" tabindex="-1"></div>
           </form>
           <aside class="contact-direct">
-            <h3>Prefer email?</h3>
+            <h3>Prefer email or chat?</h3>
             <a class="contact-email" id="contactEmail" href="#"></a>
+            <p class="contact-quick"><button class="btn btn-ghost btn-small" id="copyEmail" type="button">Copy email</button> <a class="btn btn-ghost btn-small" id="contactWa" href="#" target="_blank" rel="noopener">WhatsApp</a></p>
+            <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
             <ul class="contact-links" id="contactLinks"></ul>
           </aside>
         </div>
@@ -330,7 +344,7 @@
   </nav>
   <p class="edge-hint" id="edgeHint" aria-hidden="true"></p>
 
-  <script src="content.js?v=20261208-2"></script>
-  <script src="script.js?v=20261208-2"></script>
+  <script src="content.js?v=20261208-3"></script>
+  <script src="script.js?v=20261208-3"></script>
 </body>
 </html>

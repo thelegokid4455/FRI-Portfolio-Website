@@ -29,7 +29,7 @@ const siteContent = {
     }
   },
 
-  about: "I've been writing Unity/C# professionally since 2021. I started on gameplay and medical VR at Dhelangan Studio and Octaverse Studio, then spent a year at PT. Maxxima Innovative building heavy-vehicle and driving simulators for a government institution, including Arduino-connected controls and a ~100 km map of Jakarta. I now manage information systems and technology at Universitas Negeri Makassar, and I'm the director and main programmer at Ave Ludum Studio. I work closely with artists, domain experts and clients who aren't technical.",
+  about: "I've been writing Unity/C# professionally since 2021. I started on gameplay and medical VR at Dhelangan Studio and Octaverse Studio, then spent a year at PT. Maxxima Innovative building heavy-vehicle and driving simulators for a government institution, including Arduino-connected controls and a ~100 km Jakarta–Bogor map. Since October 2024 I've managed information systems and technology at Universitas Negeri Makassar, where I build the medical faculty's exam timers, e-portfolio and portal, and I'm the director and main programmer at Ave Ludum Studio. I work closely with artists, domain experts and clients who aren't technical.",
   // Portfolio document: `pdf` downloads it as a PDF, `doc` opens it in Google Docs
   portfolio: {
     pdf: "https://docs.google.com/document/d/12sPx-OYtfmaX9mNVSZ-YitUQzO_cBcccfpRe9RqhPxk/export?format=pdf",
@@ -37,6 +37,7 @@ const siteContent = {
     pages: 51
   },
   email: "farhan.r.irsyad@gmail.com",
+  whatsapp: {display: "+62 822-5937-3263", url: "https://wa.me/6282259373263"},
 
   // Contact form. Paste your Apps Script web app URL (ends in /exec) into `endpoint`.
   // While it's empty, the form opens the visitor's email app with their message filled in.
@@ -106,6 +107,7 @@ const siteContent = {
   projects: [
     {
       slug: "avels-heavy-vehicle-simulator",
+      track: "sim",
       title: "AVELS Heavy Vehicle Simulator",
       category: "Multiplayer training simulator",
       kind: "Internal prototype",
@@ -138,6 +140,7 @@ const siteContent = {
     },
     {
       slug: "heavy-vehicle-simulator",
+      track: "sim",
       title: "Heavy Vehicle Simulator",
       year: "2023",
       category: "Training · VR",
@@ -146,23 +149,27 @@ const siteContent = {
       credit: "PT. Maxxima Innovative, for a government institution",
       organization: "PT. Maxxima Innovative",
       role: "Programmer, PT. Maxxima Innovative",
-      image: "assets/experience/heavy-vehicle-real.webp",
-      imageAlt: "Triple-monitor simulator rig with joysticks and a steering wheel, showing an excavator cab view",
-      description: "Training simulator for heavy and construction vehicles used in runway-repair scenarios. Runs on a triple-monitor rig or in VR, with physical joysticks and controls wired in through Arduino.",
-      tags: ["Unity", "C#", "VR", "Arduino", "Vehicle physics"],
+      image: "assets/work/heavy-vehicle/crane-cab.webp",
+      imageAlt: "Cab view from a mobile crane lifting a concrete ring on an airfield, shown across three monitors",
+      description: "Training simulator for heavy and construction vehicles used in rapid runway repair. Runs on a triple-monitor rig or in VR, with multiplayer sessions and physical levers, pedals and joysticks wired in through Arduino.",
+      tags: ["Unity", "C#", "VR", "Arduino", "SmartFoxServer", "Vehicle physics"],
       caseStudy: {
         challenge: "New vehicle mechanics had to be learned and built on the spot, then revised as the client's needs changed. Work also moved slowly between modelling, programming and integration in the game engine, across several office branches.",
         approach: "I raised the workflow problem with my supervisor, then met the CEO and the other office branches and set up a three-way meeting between them to agree how modelling, programming and engine integration should hand work to each other.",
-        features: ["Heavy and construction vehicles for runway-repair training", "Runs on a triple-monitor rig or in a VR headset", "Physical joysticks and controls connected through Arduino"],
+        features: ["Heavy and construction vehicles for rapid runway repair: a Mobile Crane, Skid Steer, Road Marking Machine and Vacuum Truck", "Runs on a triple-monitor rig or in a VR headset", "Multiplayer training sessions over SmartFoxServer", "Physical levers, pedals and joysticks connected through Arduino", "3D models kept inside strict hardware limits"],
         statusNote: "Delivered to the client. The new cross-branch workflow made programmers' work between branches significantly smoother.",
-        contribution: "I was a programmer on this simulator during my time as a Software Programmer at PT. Maxxima Innovative (July 2023 to July 2024), working on the vehicle mechanics, hardware integration and performance optimization."
+        contribution: "I was a programmer on this simulator during my time as a Software Programmer at PT. Maxxima Innovative (July 2023 to July 2024). I programmed the vehicle dynamics and controls, wired the Arduino hardware so physical levers and pedals drive the simulation, and worked on performance and the programmer–artist workflow."
       },
       media: [
-        {image: "assets/experience/heavy-vehicle-real.webp", caption: "The simulator rig: three monitors, joysticks, a steering wheel and a tablet.", alt: "Triple-monitor simulator rig with joysticks and a steering wheel, showing an excavator cab view"}
+        {image: "assets/work/heavy-vehicle/crane-cab.webp", caption: "Lifting a load from the mobile crane cab, across three screens.", alt: "Cab view from a mobile crane lifting a concrete ring on an airfield, shown across three monitors"},
+        {image: "assets/work/heavy-vehicle/rig.webp", caption: "The training rig: three monitors, joysticks, a wheel and a tablet.", alt: "Triple-monitor simulator rig with joysticks and a steering wheel, showing an excavator cab view"},
+        {image: "assets/work/heavy-vehicle/loader-rig.webp", caption: "A loader cab running on the curved three-screen rig.", alt: "A yellow loader cab interior shown across three tall screens, with a joystick in the foreground"},
+        {image: "assets/work/heavy-vehicle/airfield.webp", caption: "Part of the airfield environment.", alt: "Green corrugated hangars beside an open concrete apron"}
       ]
     },
     {
       slug: "driving-convoy-simulator",
+      track: "sim",
       title: "Driving & Convoy Simulator",
       year: "2024",
       category: "Large-scale simulation",
@@ -171,24 +178,26 @@ const siteContent = {
       credit: "PT. Maxxima Innovative, for a government institution",
       organization: "PT. Maxxima Innovative",
       role: "Lead programmer, PT. Maxxima Innovative",
-      image: "assets/work/avels/avels-rain-truck.webp",
-      imageAlt: "Two dump trucks parked in the rain outside a brick warehouse",
-      imageCaption: "Image: driving in AVELS, Ave Ludum's heavy vehicle simulator. No footage of this project is available.",
-      description: "Driving simulator built on a real-world-scale, ~100 km environment of Jakarta, with route selection, vehicle handling, convoy scenarios and an instructor console. A lot of the work went into keeping a map that size running smoothly.",
-      tags: ["Unity", "C#", "Optimization", "Large environments", "VR"],
+      image: "assets/work/driving/city.webp",
+      imageAlt: "A city street with tall buildings, trees and a flyover in the driving simulator",
+      description: "A driving and convoy training simulator on a real-world-scale, ~100 km Jakarta–Bogor map, from route selection through the drive itself, with an instructor console for multiplayer convoy sessions. Built for PC and VR.",
+      tags: ["Unity", "C#", "WorldStreamer", "Optimization", "Multiplayer", "VR"],
       caseStudy: {
-        challenge: "Keeping a real-world-scale, ~100 km environment of Jakarta running smoothly while trainees drive through it, while learning new mechanics on the spot and revising them as the client's needs changed. The hand-off from modelling to programming to engine integration also had to get faster across several office branches.",
-        approach: "I raised the workflow problem with my supervisor, then met the CEO and the other office branches and set up a three-way meeting between them to agree how modelling, programming and engine integration should hand work to each other.",
-        features: ["Route selection", "Vehicle handling", "Convoy training scenarios", "An instructor console"],
+        challenge: "Keeping a real-world-scale, ~100 km map running smoothly on training hardware while trainees drive through it, while learning new mechanics on the spot and revising them as the client's needs changed. The hand-off from modelling to programming to engine integration also had to get faster across several office branches.",
+        approach: "The map is streamed with WorldStreamer, so only the area around each driver is loaded. On the team side, I raised the workflow problem with my supervisor, then met the CEO and the other office branches and set up a three-way meeting between them to agree how modelling, programming and engine integration should hand work to each other.",
+        features: ["Route selection", "Light and heavy vehicles tuned to real performance data", "Convoy training scenarios", "Instructor software to run and supervise multiplayer convoy sessions, with weather, time of day and traffic density", "PC and VR builds"],
         statusNote: "Delivered to the client. The new cross-branch workflow made programmers' work between branches significantly smoother.",
-        contribution: "I was the lead programmer on this simulator during my time as a Software Programmer at PT. Maxxima Innovative (July 2023 to July 2024), including the ~100 km environment and its performance optimization."
+        contribution: "I was the lead programmer on this simulator during my time as a Software Programmer at PT. Maxxima Innovative (July 2023 to July 2024), including the ~100 km map streaming, the instructor software and performance optimization."
       },
       media: [
-        {image: "assets/work/avels/avels-rain-truck.webp", caption: "Driving in AVELS, Ave Ludum's heavy vehicle simulator. Shown here because no footage of this project is available.", alt: "Two dump trucks parked in the rain outside a brick warehouse"}
+        {image: "assets/work/driving/city.webp", caption: "A city stretch of the real-world-scale map.", alt: "A city street with tall buildings, trees and a flyover in the driving simulator"},
+        {image: "assets/work/driving/instructor.webp", caption: "The instructor console: start a scenario, record it, and set weather, time of day and traffic density.", alt: "Instructor view over a wide landscape with panels for scenario, weather, time of day and vehicle density"},
+        {image: "assets/work/driving/editor.webp", caption: "Building the environment in the Unity editor.", alt: "A monitor showing the Unity editor with a forest and river scene"}
       ]
     },
     {
       slug: "the-legend-of-toakala",
+      track: "game",
       title: "The Legend of Toakala",
       category: "Mobile folklore adventure",
       kind: "Original IP",
@@ -226,6 +235,7 @@ const siteContent = {
     },
     {
       slug: "supermarket-vr",
+      track: "sim",
       title: "Supermarket VR",
       category: "VR training simulator",
       kind: "Client project",
@@ -252,6 +262,7 @@ const siteContent = {
     },
     {
       slug: "medical-vr-simulation",
+      track: "sim",
       title: "Medical VR Simulation",
       year: "2022",
       category: "Medical · VR evaluation",
@@ -262,19 +273,51 @@ const siteContent = {
       role: "Game Programmer, Dhelangan Studio",
       image: "assets/selected-works/medical-vr-simulation.webp",
       imageAlt: "VR scene of a vial filling machine with volume controls and a Next button",
-      description: "A VR evaluation for students learning pharmaceutical production. Testers run the equipment step by step, choose materials and recipes, and work against the clock; how they do counts toward their final score.",
-      tags: ["Unity", "C#", "VR", "Android"],
+      description: "A VR and mobile evaluation for students learning pharmaceutical production. Testers make pills, tablets, ampoules and other preparations from a course plan, run the equipment step by step and work against the clock; how they do counts toward their final score.",
+      tags: ["Unity", "C#", "VR", "Android", "Cardboard VR"],
       caseStudy: {
-        features: ["Step-by-step operation of pharmaceutical production equipment", "Adjustable machine settings, like fill volume, with on-screen controls", "Material and recipe selection", "A working-time limit", "Each tester's result contributes to their final score", "Built with Android deployment in mind"],
+        features: ["Make pills, tablets, ampoules and other preparations from a course plan, scored on accuracy", "Step-by-step operation of pharmaceutical production equipment", "Adjustable machine settings, like fill volume, with on-screen controls", "Material and recipe selection", "A working-time limit", "Each tester's result contributes to their final score", "Runs on Android phones and Cardboard VR: touch to look around on mobile, the gyroscope in VR", "In VR, press a button by looking at it for one second"],
         statusNote: "Delivered to the client, who uses it to evaluate students.",
-        contribution: "As a Game Programmer at Dhelangan Studio (October 2021 to October 2022), I built medical VR and gameplay systems in Unity/C#, including this evaluation."
+        contribution: "As a Game Programmer at Dhelangan Studio (October 2021 to October 2022), I made most of the 3D models and did the core programming for this evaluation."
       },
       media: [
-        {image: "assets/selected-works/medical-vr-simulation.webp", caption: "A vial filling machine, with volume controls and a Next button to move through the steps.", alt: "VR scene of a vial filling machine with volume controls and a Next button"}
+        {image: "assets/selected-works/medical-vr-simulation.webp", caption: "A vial filling machine, with volume controls and a Next button to move through the steps.", alt: "VR scene of a vial filling machine with volume controls and a Next button"},
+        {image: "assets/work/pharmacy/ampoule-filling.webp", caption: "The ampoule filling machine: pick the reference and ampoule size, then continue.", alt: "VR ampoule filling machine with reference and size selectors and a Lanjut (continue) button"},
+        {image: "assets/work/pharmacy/bag-filling.webp", caption: "The bag filling machine, set to 100 mL.", alt: "VR bag filling machine with a volume control set to 100 mL and Next and End buttons"},
+        {image: "assets/work/pharmacy/balance.webp", caption: "Weighing and measuring with a micro balance and a graduated cylinder.", alt: "A lab bench with a micro balance and a graduated cylinder, each with a live reading"},
+        {image: "assets/work/pharmacy/cardboard-vr.webp", caption: "The Cardboard VR view: look at a button for one second to press it.", alt: "Side-by-side stereo view of the bag filling machine for Cardboard VR"},
+        {image: "assets/work/pharmacy/equipment-models.webp", caption: "Some of the equipment models I made.", alt: "3D models of a tablet press, balances, a sieve shaker, a mixer and a climate chamber"},
+        {image: "assets/work/pharmacy/login.webp", caption: "Testers sign in with their name, student number and practical session, so each result goes to the right student.", alt: "Login screen titled Pengembangan Sediaan Farmasi with name, student number and practical fields"}
+      ]
+    },
+    {
+      slug: "vr-milling-simulator",
+      track: "sim",
+      title: "VR Milling Simulator",
+      year: "2021",
+      category: "VR training simulator",
+      kind: "Commission",
+      status: "Delivered",
+      credit: "Commissioned project",
+      role: "Programmer",
+      image: "assets/work/milling/workshop.webp",
+      imageAlt: "A VR machining workshop with a row of lathes, a drill press and a milling machine",
+      description: "A VR training simulator for a milling machine on Oculus headsets. Every part of the machine responds to the controllers, and the workpiece is cut in real time.",
+      tags: ["Unity", "C#", "VR", "Oculus"],
+      caseStudy: {
+        challenge: "Let students learn to operate a milling machine before they stand at a real one.",
+        approach: "A VR workshop where the milling machine is built part by part, so each handle and switch works the way it does on the real machine.",
+        features: ["Each machine part responds to the Oculus controllers: the on/off switch, spindle and the vertical, longitudinal and cross feed handles", "The workpiece is cut in real time", "A full workshop with lathes, a drill press and workbenches"],
+        statusNote: "Delivered to the client."
+      },
+      media: [
+        {image: "assets/work/milling/workshop.webp", caption: "The VR workshop.", alt: "A VR machining workshop with a row of lathes, a drill press and a milling machine"},
+        {image: "assets/work/milling/machine-parts.webp", caption: "The milling machine, with the parts that respond to the controllers labelled.", alt: "A milling machine with labels for the motor, head, spindle, worktable, vice and feed handles"}
       ]
     },
     {
       slug: "pilah-bumi",
+      track: "game",
       title: "Pilah Bumi",
       category: "Environmental mobile game",
       status: "Base game complete",
@@ -304,6 +347,7 @@ const siteContent = {
     },
     {
       slug: "gameplay-mobile-projects",
+      track: "game",
       title: "Gameplay & Mobile Projects",
       year: "2021–2022",
       category: "Game development",
@@ -327,7 +371,7 @@ const siteContent = {
         {image: "assets/work/catch-the-doge/cone.webp", caption: "Catch The Doge: running toward a traffic cone.", alt: "The Shiba runs along a park path toward a traffic cone, score 5"},
         {image: "assets/work/catch-the-doge/barrier.webp", caption: "Catch The Doge: a wooden barrier ahead, with coins in the next lane.", alt: "The Shiba runs toward a wooden barrier with coins to its right, score 15"}
       ],
-      links: [{label: "See all 21 games", url: "index.html#games"}]
+      links: [{label: "See all the games", url: "index.html#games"}]
     }
   ],
   // Mirrors the itch.io profile (thelegokid4455.itch.io), in the same order.
@@ -335,53 +379,75 @@ const siteContent = {
   // `with` lists the co-authors credited on the itch.io page.
   // `focus` (optional) sets which part of a tall image shows in the thumbnail, e.g. "center 75%".
   games: [
-    {title: "Dagon Shows No Mercy", slug: "dagon-shows-no-mercy", url: "https://ray-ark.itch.io/dagon-shows-no-mercy", shots: 5, tagline: "An RTS for a new era, set in a Lovecraft-inspired world.", genre: "Strategy", status: "Released", with: ["ray_ark", "Ray557"]},
-    {title: "Shift 7: Gamejam Edition", slug: "shift-7", url: "https://ray-ark.itch.io/shift-7", shots: 5, tagline: "Stop the train before it reaches its final stop … Hell.", genre: "Adventure", status: "Prototype", with: ["ray_ark", "mhakasyah", "ammmmp", "Racky"]},
-    {title: "Banyu: Reclaiming Hope", slug: "banyu", url: "https://ray-ark.itch.io/banyu", shots: 4, tagline: "A cozy sailing journey to reclaim, restore and reshape the future.", genre: "Adventure", status: "Released", with: ["ray_ark", "waimus"]},
-    {title: "Minitank Shooter", slug: "minitank-shooter", url: "https://thelegokid4455.itch.io/minitank-shooter", shots: 2, tagline: "Mini roguelike top-down tank shooter.", genre: "Shooter, Action", status: "In development", video: "https://www.youtube.com/watch?v=PF6yH0qjXQY"},
-    {title: "Necrospore", slug: "necrospore", url: "https://ray-ark.itch.io/necrospore", shots: 5, genre: "Strategy, Action", status: "Released", with: ["ray_ark", "MintJelly", "munou_"], video: "https://www.youtube.com/watch?v=IYZOilgmV9o"},
+    {title: "Dagon Shows No Mercy", slug: "dagon-shows-no-mercy", year: "2026", event: "GameJamPlus 10th Edition 2025/26", url: "https://ray-ark.itch.io/dagon-shows-no-mercy", shots: 5, tagline: "An RTS for a new era, set in a Lovecraft-inspired world.", genre: "Strategy", status: "Released", with: ["ray_ark", "Ray557"]},
+    {title: "Shift 7: Gamejam Edition", slug: "shift-7", year: "2025", event: "Scream Jam 2025", url: "https://ray-ark.itch.io/shift-7", shots: 5, tagline: "Stop the train before it reaches its final stop … Hell.", genre: "Adventure", status: "Prototype", with: ["ray_ark", "mhakasyah", "ammmmp", "Racky"]},
+    {title: "Banyu: Reclaiming Hope", slug: "banyu", year: "2025", url: "https://ray-ark.itch.io/banyu", shots: 4, tagline: "A cozy sailing journey to reclaim, restore and reshape the future.", genre: "Adventure", status: "Released", with: ["ray_ark", "waimus"]},
+    {title: "Minitank Shooter", slug: "minitank-shooter", year: "2020", url: "https://thelegokid4455.itch.io/minitank-shooter", shots: 2, tagline: "Mini roguelike top-down tank shooter.", genre: "Shooter, Action", status: "In development", video: "https://www.youtube.com/watch?v=PF6yH0qjXQY"},
+    {title: "Necrospore", slug: "necrospore", year: "2024", event: "Team Ludus Est", award: "Best Visual, Most Polished, Best Design", url: "https://ray-ark.itch.io/necrospore", shots: 5, genre: "Strategy, Action", status: "Released", with: ["ray_ark", "MintJelly", "munou_"], video: "https://www.youtube.com/watch?v=IYZOilgmV9o"},
     {title: "Demo Warplanes", slug: "demo-warplanes", url: "https://thelegokid4455.itch.io/demo-warplanes", shots: 5, genre: "Shooter, Action, Simulation", status: "In development"},
-    {title: "Nexus Bloom", slug: "nexus-bloom", url: "https://ray-ark.itch.io/nexus-bloom", shots: 4, tagline: "Seed the Bloom, fight the Void.", genre: "Action, Shooter", status: "Released", with: ["ray_ark"], video: "https://www.youtube.com/watch?v=n9lg_wuROzc"},
-    {title: "Salvia's Scroll Atelier", slug: "salvias-scroll-atelier", url: "https://thelegokid4455.itch.io/salvias-scroll-atelier", shots: 5, tagline: "Learn with Salvia to channel your magic into a scroll and sell it!", genre: "Simulation", status: "In development", with: ["Rexfortis", "Madan", "MegaBite Interactive"]},
-    {title: "Petaroeng: Short Fighting Game", slug: "petaroeng", url: "https://thelegokid4455.itch.io/petaroeng", shots: 4, tagline: "A short two-player fighting game.", genre: "Fighting", status: "Released"},
-    {title: "Lontara Warrior", slug: "lontara-warrior", url: "https://thelegokid4455.itch.io/lontara-warrior", shots: 1, focus: "center 75%", tagline: "Casual mobile game about the Lontara Makassar script.", genre: "Educational, Fighting", status: "Released", video: "https://www.youtube.com/watch?v=RkWLKuIWwkk"},
-    {title: "Roots Run Deep", slug: "roots-run-deep", url: "https://thelegokid4455.itch.io/roots-run-deep", shots: 5, tagline: "Made for Global Game Jam 2023.", genre: "Platformer", status: "Released", with: ["dwy", "munou_"]},
-    {title: "Mangalam", slug: "mangalam", url: "https://thelegokid4455.itch.io/mangalam", shots: 5, tagline: "Floating-island survival simulation.", genre: "Survival, Simulation", status: "Released", with: ["BsXWa369"], video: "https://www.youtube.com/watch?v=PxzA05rdWO8"},
+    {title: "Nexus Bloom", slug: "nexus-bloom", year: "2024", url: "https://ray-ark.itch.io/nexus-bloom", shots: 4, tagline: "Seed the Bloom, fight the Void.", genre: "Action, Shooter", status: "Released", with: ["ray_ark"], video: "https://www.youtube.com/watch?v=n9lg_wuROzc"},
+    {title: "Salvia's Scroll Atelier", slug: "salvias-scroll-atelier", year: "2023", event: "MegaBite Studio game jam · Programmer", url: "https://thelegokid4455.itch.io/salvias-scroll-atelier", shots: 5, tagline: "Learn with Salvia to channel your magic into a scroll and sell it!", genre: "Simulation", status: "In development", with: ["Rexfortis", "Madan", "MegaBite Interactive"]},
+    {title: "Petaroeng: Short Fighting Game", slug: "petaroeng", year: "2022", url: "https://thelegokid4455.itch.io/petaroeng", shots: 4, tagline: "A short two-player fighting game.", genre: "Fighting", status: "Released"},
+    {title: "Lontara Warrior", slug: "lontara-warrior", year: "2023", event: "Campus final project", url: "https://thelegokid4455.itch.io/lontara-warrior", shots: 1, focus: "center 75%", tagline: "Casual mobile game about the Lontara Makassar script.", genre: "Educational, Fighting", status: "Released", video: "https://www.youtube.com/watch?v=RkWLKuIWwkk"},
+    {title: "Roots Run Deep", slug: "roots-run-deep", year: "2023", event: "Global Game Jam 2023", award: "Best Character, GGJ Yogyakarta 2023", url: "https://thelegokid4455.itch.io/roots-run-deep", shots: 5, tagline: "Made for Global Game Jam 2023.", genre: "Platformer", status: "Released", with: ["dwy", "munou_"]},
+    {title: "Mangalam", slug: "mangalam", year: "2021", url: "https://thelegokid4455.itch.io/mangalam", shots: 5, tagline: "Floating-island survival simulation.", genre: "Survival, Simulation", status: "Released", with: ["BsXWa369"], video: "https://www.youtube.com/watch?v=PxzA05rdWO8"},
     {title: "LUCID", slug: "lucid", url: "https://thelegokid4455.itch.io/lucid", shots: 4, tagline: "Made for Binus Game Development 2022.", genre: "Platformer", status: "Released", with: ["Eunoiala", "eve130", "dwy", "iql.dnr"]},
-    {title: "Mister Bakso", slug: "mister-bakso", url: "https://thelegokid4455.itch.io/mister-bakso", shots: 1, tagline: "Indonesian bakso vendor simulator.", genre: "Simulation", status: "In development"},
-    {title: "Food Melody: \"Indonesian Edition\"", slug: "food-melody-indonesian-edition", url: "https://thelegokid4455.itch.io/food-melody-indonesian-edition", shots: 5, tagline: "A rhythm game about Indonesian food.", genre: "Rhythm", status: "Released", with: ["Rexfortis", "zipoxx02"], video: "https://www.youtube.com/watch?v=R0_5fiVEPZU"},
+    {title: "Mister Bakso", slug: "mister-bakso", year: "2021", url: "https://thelegokid4455.itch.io/mister-bakso", shots: 1, tagline: "Indonesian bakso vendor simulator.", genre: "Simulation", status: "In development"},
+    {title: "Food Melody: \"Indonesian Edition\"", slug: "food-melody-indonesian-edition", year: "2021", url: "https://thelegokid4455.itch.io/food-melody-indonesian-edition", shots: 5, tagline: "A rhythm game about Indonesian food.", genre: "Rhythm", status: "Released", with: ["Rexfortis", "zipoxx02"], video: "https://www.youtube.com/watch?v=R0_5fiVEPZU"},
     {title: "Upscroll Bullet Hell Starter Pack", slug: "upscroll-bullet-hell-starter-pack", url: "https://thelegokid4455.itch.io/upscroll-bullet-hell-starter-pack", shots: 4, tagline: "A starter pack for upscrolling 2D shooters.", genre: "Shooter", status: "Released"},
-    {title: "SURUP! by CUPIL", slug: "surup", url: "https://thelegokid4455.itch.io/surup", shots: 5, tagline: "Made for Indigo Game Startup Incubation 2021.", genre: "Platformer, Visual Novel", status: "Released", with: ["zipoxx02", "BsXWa369", "DeStreak"], video: "https://www.youtube.com/watch?v=1TNZnQMSGOc"},
-    {title: "Samurai Suit X", slug: "samurai-suit-x", url: "https://thelegokid4455.itch.io/samurai-suit-x", shots: 4, tagline: "Hack-and-slash action adventure.", genre: "Action", status: "In development", video: "https://www.youtube.com/watch?v=H0mcQdNvUWk"},
-    {title: "HITAM", slug: "hitam-game", url: "https://thelegokid4455.itch.io/hitam-game", shots: 3, tagline: "A short top-down audio-visual horror game.", genre: "Puzzle", status: "Released"},
-    {title: "Office Backrooms", slug: "office-backrooms", url: "https://thelegokid4455.itch.io/office-backrooms", shots: 5, tagline: "FRI's office backroom.", status: "Released"},
-    {title: "FRIDA", slug: "frida", url: "https://thelegokid4455.itch.io/frida", shots: 4, tagline: "A text-based console RPG.", genre: "Adventure, Role Playing", status: "Released"}
+    {title: "SURUP! by CUPIL", slug: "surup", year: "2021", url: "https://thelegokid4455.itch.io/surup", shots: 5, tagline: "Made for Indigo Game Startup Incubation 2021.", genre: "Platformer, Visual Novel", status: "Released", with: ["zipoxx02", "BsXWa369", "DeStreak"], video: "https://www.youtube.com/watch?v=1TNZnQMSGOc"},
+    {title: "Samurai Suit X", slug: "samurai-suit-x", year: "2020", url: "https://thelegokid4455.itch.io/samurai-suit-x", shots: 4, tagline: "Hack-and-slash action adventure.", genre: "Action", status: "In development", video: "https://www.youtube.com/watch?v=H0mcQdNvUWk"},
+    {title: "HITAM", slug: "hitam-game", year: "2019", url: "https://thelegokid4455.itch.io/hitam-game", shots: 3, tagline: "A short top-down audio-visual horror game.", genre: "Puzzle", status: "Released"},
+    {title: "Office Backrooms", slug: "office-backrooms", year: "2019", url: "https://thelegokid4455.itch.io/office-backrooms", shots: 5, tagline: "FRI's office backroom.", status: "Released"},
+    {title: "FRIDA", slug: "frida", year: "2020", url: "https://thelegokid4455.itch.io/frida", shots: 4, tagline: "A text-based console RPG.", genre: "Adventure, Role Playing", status: "Released"},
+    {title: "STMM GO!", slug: "stmm-go", year: "2022", event: "Sponsored by STMM Yogyakarta", url: "https://drive.google.com/file/d/103RfWoCbxX-9TSz0SiL-UF6OyFdCC8PL/view?usp=sharing", linkLabel: "Download (Android)", shots: 5, tagline: "Walk a virtual STMM Yogyakarta campus, try a studio camera minigame and find answers to common questions.", genre: "Educational, Android", status: "Released"},
+    {title: "Daisy Sunnyside Up", slug: "daisy-sunnyside-up", year: "2016", url: "https://thelegokid4455.itch.io/daisy-sunnyside-up", shots: 2, status: "Released"},
+    {title: "Pages Case", slug: "pages-case", year: "2016", url: "https://thelegokid4455.itch.io/pages-case", shots: 2, status: "Released"}
   ],
   experience: [
-    {period:"2026 — Present", role:"Director / Founder", company:"Ave Ludum Studio · Makassar", description:"Lead game-development projects and advise clients and developers on technical architecture, production workflows and project execution.", visual:"assets/experience/ave-ludum-logo.svg", visualAlt:"Ave Ludum Studio logo"},
-    {period:"2025 — Present", role:"Manager, Information Systems & Technology", company:"Universitas Negeri Makassar · Makassar", description:"Developed 3D simulations and interactive visualizations for institutional projects, and designed a modular CSL/OSCE examination timer system with configurable station rotation, timing and duration.", visual:"assets/experience/unm-phinisi.webp", visualAlt:"Universitas Negeri Makassar Phinisi building"},
+    {period:"2026 — Present", role:"Director / Founder", company:"PT Ave Ludum Studio · Makassar", description:"Founded a seven-person studio for simulators, VR and games. I set the technical architecture, pitch to clients, lead programming, and train the team.", visual:"assets/experience/ave-ludum-logo.svg", visualAlt:"Ave Ludum Studio logo"},
+    {period:"Oct 2024 — Present", role:"Manager, Information Systems & Technology", company:"Universitas Negeri Makassar · Makassar", description:"Build the tools the medical faculty runs on: clinical exam timers for CSL, OSCE and SOOCA, a competency e-portfolio and faculty portal, and Apps Script automations. Also 3D simulations and interactive visualizations for institutional projects.", visual:"assets/experience/unm-phinisi.webp", visualAlt:"Universitas Negeri Makassar Phinisi building", link:{label:"See the faculty tools", href:"#tools"}},
     {period:"Jul 2023 — Jul 2024", role:"Software Programmer", company:"PT. Maxxima Innovative · Surabaya", description:"Developed Unity/C# training simulations for government clients across PC and VR, including heavy-vehicle simulation, a ~100 km real-world driving simulator, hardware integration and performance optimization.", visual:"assets/experience/heavy-vehicle-real.webp", visualAlt:"Heavy vehicle simulator rig"},
-    {period:"Apr 2022 — Sep 2022", role:"Junior Game Programmer", company:"Octaverse Studio · Yogyakarta", description:"Contributed to mobile and PC projects including multiplayer FPS and strategic ship-battle games, plus an endless-runner mobile title.", visual:"assets/experience/octaverse-real.webp", visualAlt:"Octaverse game artwork"},
-    {period:"Oct 2021 — Oct 2022", role:"Game Programmer", company:"Dhelangan Studio · Yogyakarta", description:"Built medical VR and gameplay systems in Unity/C#, supported commissioned and in-house projects, and contributed to 3D asset production.", visual:"assets/experience/dhelangan-logo.webp", visualAlt:"Dhelangan Studio logo"}
+    {period:"Apr 2022 — Sep 2022", role:"Junior Game Programmer (contract)", company:"Octaverse Studio · Yogyakarta", description:"Contributed to mobile and PC projects including multiplayer FPS and strategic ship-battle games, plus an endless-runner mobile title.", visual:"assets/experience/octaverse-real.webp", visualAlt:"Octaverse game artwork"},
+    {period:"Oct 2021 — Oct 2022", role:"Game Programmer (freelance)", company:"Dhelangan Studio · Yogyakarta", description:"Built medical VR and gameplay systems in Unity/C#, supported commissioned and in-house projects, and contributed to 3D asset production.", visual:"assets/experience/dhelangan-logo.webp", visualAlt:"Dhelangan Studio logo"}
   ],
   skills: [
     ["Unity & programming", "Unity, C#, gameplay programming, object-oriented design, simulation systems, prototyping, Git"],
     ["VR & simulation", "VR/XR development, training simulators, vehicle systems, physics, large-scale environments, real-world mapping"],
-    ["Optimization & hardware", "Performance optimization, Unity Profiler, 3D optimization, Arduino/hardware integration, PC/VR/Android builds"],
-    ["Art & tools", "Blender, Photoshop, 3D modeling, programmer–artist workflows, technical leadership, client advisory"]
+    ["Optimization & hardware", "Performance optimization, Unity Profiler, 3D optimization, WorldStreamer, Arduino/hardware integration, PC/VR/Android builds"],
+    ["Networking & web", "SmartFoxServer, Netcode for GameObjects, three.js, Google Apps Script, Docker"],
+    ["Art & tools", "Blender, Substance 3D, Photoshop, 3D modeling, programmer–artist workflows, technical leadership, client advisory"]
   ],
   facts: [
     ["Based in", "Makassar, Indonesia"],
-    ["Education", "B.A.Sc. Computer Science, Game Development"],
+    ["Full name", "Ir. Farhan Ramadhani Irsyad Samad Suhaeb, S.Tr.Kom."],
+    ["Education", "S.Tr.Kom. Game Development, STMM MMTC Yogyakarta (2019–2023)"],
+    ["Professional engineer", "Ir., Computer Engineering, Universitas Negeri Makassar (2024)"],
+    ["Currently studying", "S2 Pendidikan Teknologi dan Kejuruan, UNM (2026 – est. 2028), thesis on serious game design"],
     ["Certification", "Unity Certified User: Programmer (2024)"],
-    ["English", "IELTS Academic, overall 8.0"],
-    ["Currently studying", "S2 Pendidikan Teknologi dan Kejuruan, UNM"],
-    ["Platforms", "PC, VR, Android"]
+    ["English", "IELTS Academic, overall 8.0 (2025)"],
+    ["Platforms", "PC, VR, Android, web"]
+  ],
+  // "Now": shown at the top of the Experience panel
+  now: [
+    {label: "Running", title: "Ave Ludum Studio", text: "A seven-person studio in Makassar making simulators, VR and games.", url: "https://aveludumstudio.com"},
+    {label: "Teaching", title: "@fri.devmode", text: "Game-design lessons in Indonesian, 20+ topics so far, plus an English long-form series.", url: "https://www.instagram.com/fri.devmode/"},
+    {label: "Community", title: "MAGER", text: "Consultant to Makassar's game-developer community. I led it in 2024–2025 and organized the 2025 Makassar Global Game Jam."},
+    {label: "On my desk", title: "Hordefall & Hearthcar", text: "Hordefall, an offline survivors-like for mobile in Unity. Hearthcar, a cozy-grimdark cooking game on a dining-car train, in three.js with a Unity port planned."}
+  ],
+  // "Faculty tools": software built for the Faculty of Medicine at Universitas Negeri Makassar
+  tools: [
+    {title: "Clinical exam timers", tag: "CSL · OSCE · SOOCA", since: "In yearly use since 2024", text: "One modular timer engine with a setup for each exam: rotations, number of stations and the time at each. It has run the annual OSCE for two years and more, and SOOCA with about 10 stations for about 50 students.", ring: 10},
+    {title: "Lontara e-portfolio", tag: "Competency tracking", since: "In development since 2026", text: "A web e-portfolio where students log clinical competencies, modelled on AIPKI's JEJAK Essential. I also self-host JEJAK Essential itself on Docker."},
+    {title: "FK UNM portal", tag: "Single sign-on", since: "In development", text: "One login for the faculty's tools, Lontara, block management (Pengelola Blok) and PBL, with role-based access for students, lecturers and staff."},
+    {title: "Apps Script automations", tag: "Google Workspace", since: "In use", text: "Zoom room booking, letters verified with a QR code, and enrollment letters that fill themselves in."}
   ],
   contact: [
     {label:"LinkedIn", url:"https://www.linkedin.com/in/thelegokid4455/"},
     {label:"GitHub", url:"https://github.com/thelegokid4455"},
     {label:"itch.io", url:"https://thelegokid4455.itch.io/"},
+    {label:"itch.io (team)", url:"https://ray-ark.itch.io/"},
+    {label:"Ave Ludum Studio", url:"https://aveludumstudio.com"},
     {label:"Sketchfab", url:"https://sketchfab.com/thelegokid4455"},
     {label:"Instagram", url:"https://www.instagram.com/fri.devmode/"},
     {label:"Linktree", url:"https://linktr.ee/thelegokid4455"}
