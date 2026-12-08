@@ -14,7 +14,10 @@ $('#contactEmail').textContent = siteContent.email;
 
 /* Home */
 const hero = siteContent.hero;
-$('#heroTitle').textContent = hero.title;
+// Headline: each word is its own span so it can rise in one after another; key words get the yellow
+$('#heroTitle').innerHTML = hero.title.split(/\s+/).map((word, i) =>
+  `<span class="w${/^(simulators|vr|games)/i.test(word) ? ' hl' : ''}" style="--i:${i}">${esc(word)}</span>`
+).join(' ');
 $('#heroAudience').textContent = hero.audience;
 $('#heroIntro').textContent = hero.intro;
 $('#heroPrimary').textContent = hero.primary.label;
@@ -57,6 +60,30 @@ if (hero.video) {
   $('#heroMedia').remove();
 }
 
+/* Parallax collage: layers drift with the mouse, or with the tilt of a phone or tablet.
+   Each layer's data-depth sets how far it moves; nothing moves for reduced-motion visitors. */
+$('#gamesCount').textContent = siteContent.games.length;
+const diorama = $('#diorama');
+diorama.querySelectorAll('.layer').forEach(layer => layer.style.setProperty('--d', layer.dataset.depth || '.5'));
+if (!reducedMotion) {
+  const setTilt = (x, y) => {
+    diorama.style.setProperty('--px', Math.max(-1, Math.min(1, x)).toFixed(3));
+    diorama.style.setProperty('--py', Math.max(-1, Math.min(1, y)).toFixed(3));
+  };
+  const zone = $('.hero-zone');
+  zone.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = zone.getBoundingClientRect();
+    setTilt(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
+  });
+  zone.addEventListener('pointerleave', () => setTilt(0, 0));
+  // Phones and tablets that report orientation without asking permission (most Android browsers)
+  window.addEventListener('deviceorientation', e => {
+    if (e.gamma == null || e.beta == null) return;
+    setTilt(e.gamma / 30, (e.beta - 45) / 30);
+  });
+}
+
 /* What I do */
 $('#servicesGrid').innerHTML = siteContent.services.map(s => `
   <article class="service">
@@ -75,25 +102,66 @@ $('#processSteps').innerHTML = siteContent.process.map((s, i) => `
 `).join('');
 
 /* Selected work */
-$('#projectGrid').innerHTML = siteContent.projects.map(project => {
+// A numbered "mission list": the whole row opens the case study. Mouse users on wide screens see the
+// project's image follow the cursor; everyone else sees it inline.
+$('#projectGrid').innerHTML = `<ol class="missions">${siteContent.projects.map((project, i) => {
   const caseUrl = `project.html?p=${encodeURIComponent(project.slug)}`;
+  const focus = project.imageFocus ? ` style="object-position: ${esc(project.imageFocus)}"` : '';
   return `
-  <article class="project">
-    <figure class="project-image">
-      <a href="${esc(caseUrl)}" tabindex="-1" aria-hidden="true"><img src="${esc(project.image)}" alt="${esc(project.imageAlt || project.title)}"${project.imageFocus ? ` style="object-position: ${esc(project.imageFocus)}"` : ''} loading="lazy" decoding="async"></a>
+  <li class="mission" data-image="${esc(project.image)}" data-focus="${esc(project.imageFocus || '')}">
+    <span class="mission-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+    <div class="mission-body">
+      <p class="mission-meta">${[project.year, project.category].filter(Boolean).map(esc).join(' · ')}</p>
+      <h3><a href="${esc(caseUrl)}">${esc(project.title)}</a></h3>
+      ${project.kind || project.status ? `<p class="badges">${project.kind ? `<span class="badge">${esc(project.kind)}</span>` : ''}${project.status ? `<span class="badge badge-status">${esc(project.status)}</span>` : ''}</p>` : ''}
+      ${project.credit ? `<p class="mission-credit">${esc(project.credit)}</p>` : ''}
+      <p class="mission-desc">${esc(project.description)}</p>
+      <p class="mission-tags">${project.tags.map(esc).join(' · ')}</p>
+      <p class="mission-open" aria-hidden="true">Open the case study →</p>
+    </div>
+    <figure class="mission-thumb">
+      <img src="${esc(project.image)}" alt="${esc(project.imageAlt || project.title)}"${focus} loading="lazy" decoding="async">
       ${project.imageCaption ? `<figcaption>${esc(project.imageCaption)}</figcaption>` : ''}
     </figure>
-    <div class="project-body">
-      <p class="project-meta">${[project.year, project.category].filter(Boolean).map(esc).join(' · ')}</p>
-      <h3><a class="project-title-link" href="${esc(caseUrl)}">${esc(project.title)}</a></h3>
-      ${project.kind || project.status ? `<p class="badges">${project.kind ? `<span class="badge">${esc(project.kind)}</span>` : ''}${project.status ? `<span class="badge badge-status">${esc(project.status)}</span>` : ''}</p>` : ''}
-      ${project.credit ? `<p class="project-client">${esc(project.credit)}</p>` : ''}
-      <p>${esc(project.description)}</p>
-      <p class="project-tags">${project.tags.map(esc).join(', ')}</p>
-      <p class="project-link"><a href="${esc(caseUrl)}">Read the case study →</a></p>
-    </div>
-  </article>`;
-}).join('');
+  </li>`;
+}).join('')}</ol>`;
+
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const list = $('#projectGrid');
+  list.classList.add('has-preview');
+  const preview = document.createElement('div');
+  preview.className = 'mission-preview';
+  preview.setAttribute('aria-hidden', 'true');
+  preview.innerHTML = '<img alt="">';
+  document.body.appendChild(preview);
+  const img = preview.querySelector('img');
+  const wide = () => window.matchMedia('(min-width: 1100px)').matches;
+  const show = (row) => {
+    if (!wide()) return;
+    img.src = row.dataset.image;
+    img.style.objectPosition = row.dataset.focus || '';
+    preview.classList.add('is-on');
+  };
+  // The preview sits in the row's empty right-hand column and slides up and down with the cursor,
+  // so it never covers the text
+  const place = (row, y) => {
+    const r = row.getBoundingClientRect();
+    const w = preview.offsetWidth, h = preview.offsetHeight;
+    const left = Math.min(r.right - w + 8, window.innerWidth - w - 16);
+    const top = Math.max(16, Math.min(y - h / 2, r.bottom - h * .6, window.innerHeight - h - 70));
+    preview.style.translate = `${left}px ${Math.max(top, r.top - h * .4)}px`;
+  };
+  list.querySelectorAll('.mission').forEach(row => {
+    row.addEventListener('mouseenter', e => { show(row); place(row, e.clientY); });
+    row.addEventListener('mousemove', e => { if (!preview.classList.contains('is-on')) show(row); place(row, e.clientY); });
+    row.addEventListener('mouseleave', () => preview.classList.remove('is-on'));
+    // Keyboard users get the preview beside the focused row
+    row.addEventListener('focusin', () => { const r = row.getBoundingClientRect(); show(row); place(row, r.top + r.height / 2); });
+    row.addEventListener('focusout', () => preview.classList.remove('is-on'));
+  });
+  // Hide it when the section changes or the panel scrolls away
+  document.addEventListener('scroll', () => preview.classList.remove('is-on'), true);
+}
 
 
 // Structured data: the Selected Work projects as a list of CreativeWork, from the same content
