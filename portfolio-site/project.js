@@ -103,7 +103,7 @@ window.addEventListener('scroll', () => header.classList.toggle('is-scrolled', w
 
 if (index === -1) {
   /* Unknown project link: say so, and keep it out of search results */
-  document.title = 'Project not found | Farhan Irsyad';
+  document.title = 'Project not found | Farhan Ramadhani Irsyad';
   setMeta('meta[name="robots"]', 'content', 'noindex, follow');
   main.innerHTML = `
     <section class="case-missing">
@@ -123,13 +123,13 @@ if (index === -1) {
   const url = `${SITE}project.html?p=${encodeURIComponent(p.slug)}`;
   const desc = p.description.length > 150 ? p.description.slice(0, 147).replace(/\s+\S*$/, '') + '…' : p.description;
 
-  document.title = `${p.title}: case study | Farhan Irsyad`;
+  document.title = `${p.title}: case study | Farhan Ramadhani Irsyad`;
   setMeta('meta[name="description"]', 'content', desc);
   setMeta('link[rel="canonical"]', 'href', url);
-  setMeta('meta[property="og:title"]', 'content', `${p.title} | Farhan Irsyad`);
+  setMeta('meta[property="og:title"]', 'content', `${p.title} | Farhan Ramadhani Irsyad`);
   setMeta('meta[property="og:description"]', 'content', desc);
   setMeta('meta[property="og:url"]', 'content', url);
-  setMeta('meta[name="twitter:title"]', 'content', `${p.title} | Farhan Irsyad`);
+  setMeta('meta[name="twitter:title"]', 'content', `${p.title} | Farhan Ramadhani Irsyad`);
   setMeta('meta[name="twitter:description"]', 'content', desc);
 
   // Structured data: this project as a CreativeWork by Farhan

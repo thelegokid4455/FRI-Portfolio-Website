@@ -1,4 +1,4 @@
-# Farhan Irsyad — Portfolio Website
+# Farhan Ramadhani Irsyad (FRI) — Portfolio Website
 
 A lightweight, responsive, dependency-free portfolio website for a Unity / VR Simulation Developer.
 

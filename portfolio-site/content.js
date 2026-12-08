@@ -2,7 +2,7 @@
 // Keep the same field names so the site renders correctly.
 const siteContent = {
   nameFull: "Farhan Ramadhani Irsyad",
-  nameShort: "Farhan Irsyad",
+  nameShort: "FRI",
   headline: "Unity / VR Simulation Developer",
   location: "Makassar, Indonesia",
   availability: "Open to remote work and relocation",
