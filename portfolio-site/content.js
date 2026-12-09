@@ -3,7 +3,7 @@
 const siteContent = {
   nameFull: "Farhan Ramadhani Irsyad",
   nameShort: "FRI",
-  headline: "Unity / VR Simulation Developer",
+  headline: "Professional Game Developer",
   location: "Makassar, Indonesia",
   availability: "Open to remote work and relocation",
 
