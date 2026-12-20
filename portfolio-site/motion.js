@@ -16,7 +16,9 @@ const Motion = (() => {
 
   // Only the starting keyframe is given, so each animation ends on the element's own styles
   // (hover lifts and parallax keep working), and fill "backwards" holds it hidden during its delay.
-  const from = (el, keyframe, options) => el.animate([keyframe], {fill: 'backwards', ...options});
+  // offset: 0 matters: a lone keyframe without it counts as the END keyframe, which plays the
+  // entrance in reverse (visible, fading out, then snapping back).
+  const from = (el, keyframe, options) => el.animate([{...keyframe, offset: 0}], {fill: 'backwards', ...options});
 
   /* Wrap every word of a heading in a mask: <span class="sw-o"><span class="sw-i">word</span></span>.
      Inline elements (the gold italic words, for example) are kept, with their words wrapped inside. */
