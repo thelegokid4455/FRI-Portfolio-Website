@@ -254,10 +254,6 @@ html.paged .panel { position: absolute; inset: 0; display: none; overflow-x: hid
 html.paged .panel.is-active { display: block; }
 html.paged .panel > .section { border-top: 0; padding-top: 56px; }
 .panel:focus { outline: none; }
-.panel.enter-next { animation: enter-next .45s cubic-bezier(.2, .7, .2, 1); }
-.panel.enter-prev { animation: enter-prev .45s cubic-bezier(.2, .7, .2, 1); }
-@keyframes enter-next { from { opacity: 0; transform: translateX(56px); } }
-@keyframes enter-prev { from { opacity: 0; transform: translateX(-56px); } }
 
 /* Home: quick links to every section */
 .tour { padding: 0 0 24px; }
@@ -595,9 +591,6 @@ a { transition: color .25s var(--ease); }
 .hero-meta { margin-top: 22px; color: var(--muted); font-size: 13.5px; letter-spacing: .02em; }
 .hero-meta a { color: var(--gold-2); text-underline-offset: 4px; }
 
-/* Kinetic headline: words rise in one after another */
-.kinetic .w { opacity: 0; transform: translateY(.35em); filter: blur(6px); animation: rise .9s var(--ease) forwards; animation-delay: calc(var(--i) * 70ms + 120ms); }
-@keyframes rise { to { opacity: 1; transform: none; filter: none; } }
 
 /* The collage: layered frames that drift with the pointer.
    JS sets --px/--py (-1..1); each layer moves by its own depth (--d). */
@@ -1008,7 +1001,6 @@ html.paged .panel > .section { padding-top: 80px; }
 
 @media (prefers-reduced-motion: reduce) {
   .layer { transition: none; translate: none; }
-  .kinetic .w { opacity: 1; transform: none; filter: none; animation: none; }
 }
 /* Zoomed TVs: keep the paged layout exactly one screen tall */
 html.paged body { height: calc(100dvh / var(--z)); }
@@ -1028,4 +1020,68 @@ html.paged body { height: calc(100dvh / var(--z)); }
 @media (min-width: 901px) and (max-width: 1360px), (max-width: 640px) {
   .brand-full { display: none; }
   .brand-short { display: inline; letter-spacing: .06em; }
+}
+
+/* =====================================================================
+   Motion (motion.js and the section curtain in script.js)
+   ===================================================================== */
+
+/* Headings split into words that rise out of a mask. The padding gives italics and descenders
+   room inside the mask; the equal negative margin keeps the layout exactly as before. */
+.sw-o { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .08em .2em; margin: -.06em -.08em -.2em; }
+.sw-i { display: inline-block; }
+
+/* Scroll reveals: hidden only while motion.js is running, until they come into view */
+.motion [data-reveal]:not(.is-in) { opacity: 0; }
+
+/* First paint: keep the hero dark until its entrance starts. If the script never gets there,
+   it shows itself after 2.5 s anyway. */
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.ready) #home .hero-zone, .js:not(.ready) #home .banner { opacity: 0; animation: show-anyway 0s 2.5s forwards; }
+}
+@keyframes show-anyway { to { opacity: 1; } }
+
+/* Chapter curtain between sections */
+.curtain-wrap { position: absolute; inset: 0; z-index: 15; overflow: hidden; pointer-events: none; visibility: hidden; }
+.curtain-wrap.is-on { visibility: visible; }
+.curtain { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; clip-path: inset(0 0 0 100%);
+  background: radial-gradient(90% 70% at 50% 115%, rgba(200, 169, 106, .11), transparent 62%), radial-gradient(60% 50% at 50% 0%, rgba(236, 230, 218, .035), transparent 70%), #0f0f11; }
+.curtain-card { position: relative; display: grid; justify-items: center; padding: 0 24px; text-align: center; }
+.curtain-ghost { position: absolute; left: 50%; top: 50%; translate: -50% -52%; font: italic 400 clamp(200px, 32vw, 460px)/.8 var(--display); letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px rgba(200, 169, 106, .26); white-space: nowrap; pointer-events: none; }
+.curtain-kicker, .curtain-title { position: relative; margin: 0; overflow: hidden; }
+.curtain-kicker { padding-bottom: 2px; font: 500 11px/1.2 var(--mono); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+.curtain-title { margin-top: 14px; padding: .04em .12em .16em; font: 400 clamp(54px, 8.4vw, 128px)/1 var(--display); letter-spacing: -.025em; color: #f4efe5; white-space: nowrap; }
+.curtain-kicker span, .curtain-title span { display: inline-block; }
+.curtain-edge { position: absolute; inset: 0; pointer-events: none; transform: translateX(100%); }
+.curtain-edge::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(transparent, var(--gold) 18%, var(--gold-2) 50%, var(--gold) 82%, transparent); box-shadow: 0 0 18px 1px rgba(200, 169, 106, .45); }
+
+/* Pill buttons: the label rolls up to a fresh copy on hover */
+.roll { display: block; height: 1.3em; overflow: hidden; line-height: 1.3; margin-block: -.15em; }
+.roll-in { display: flex; flex-direction: column; transition: transform .5s cubic-bezier(.4, 0, .2, 1); }
+.roll-in > span { display: block; height: 1.3em; white-space: nowrap; }
+@media (hover: hover) { .btn:hover .roll-in { transform: translateY(-50%); } }
+.btn:focus-visible .roll-in { transform: translateY(-50%); }
+.btn:active { transform: scale(.97); }
+
+/* Film grain over everything: a still noise tile, about 3 % strong, that takes the flat digital
+   edge off the dark backgrounds */
+body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .45; background-size: 180px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E"); }
+
+/* Opening a case study, and coming back: the pages cross-fade (browsers that support it) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .3s cubic-bezier(.4, 0, .2, 1) both; }
+::view-transition-new(root) { animation: vt-in .6s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+
+@media print {
+  body::after, .curtain-wrap { display: none; }
+  .motion [data-reveal] { opacity: 1 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .roll-in { transition: none; }
+  .btn:active { transform: none; }
+  .curtain-wrap { display: none; }
 }

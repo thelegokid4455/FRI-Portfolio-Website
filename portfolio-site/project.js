@@ -251,6 +251,7 @@ if (index === -1) {
   let current = -1;
 
   const render = (i) => {
+    const first = current === -1;
     current = (i + media.length) % media.length;
     const m = media[current];
     if (m.video) {
@@ -267,6 +268,8 @@ if (index === -1) {
     } else {
       stage.innerHTML = `<img src="${esc(m.image)}" alt="${esc(m.alt || m.caption || p.title)}" decoding="async">`;
     }
+    // Later pictures fade up and settle in place of the last one
+    if (!first && Motion.canAnimate) Motion.from(stage.firstElementChild, {opacity: 0, transform: 'scale(1.03)'}, {duration: 600, easing: Motion.EXPO});
     caption.textContent = m.caption || '';
     count.textContent = media.length > 1 ? `${current + 1} / ${media.length}` : '';
     thumbButtons.forEach((t, n) => {
@@ -314,4 +317,17 @@ if (index === -1) {
   }
 
   makeStrip($('.more'));
+}
+
+/* Motion (see motion.js): the case head rises in as the page opens, and everything below it
+   lifts in the first time it scrolls into view */
+{
+  const tag = (selector, kind = '') => document.querySelectorAll(selector).forEach(el => el.setAttribute('data-enter', kind));
+  tag('.case-back, .case-head .label, .case-missing > *');
+  tag('.case-head h1', 'words');
+  tag('.case-head .badges, .project-client');
+  tag('.viewer', 'float');
+  Motion.reveal(document.querySelectorAll('.case-section, .case-facts, .case-cta, .case-pager-link, .more-work, #case > .footer'));
+  Motion.roll(document.querySelectorAll('a.btn, button.btn'));
+  Motion.enter(main, 60);
 }

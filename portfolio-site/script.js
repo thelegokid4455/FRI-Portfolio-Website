@@ -570,27 +570,9 @@ document.addEventListener('keydown', event => {
 const atTop = (panel) => panel.scrollTop <= 1;
 const atBottom = (panel) => panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2;
 
-const go = (index, {landAt = 'top', push = true, focus = false} = {}) => {
-  index = Math.max(0, Math.min(panels.length - 1, index));
-  if (index === current) return;
-  const direction = index > current ? 'next' : 'prev';
+/* Tabs, dots and pager buttons follow the section being shown (or about to be) */
+const markNav = (index) => {
   const panel = panels[index];
-
-  panels.forEach((p, i) => {
-    const active = i === index;
-    p.classList.toggle('is-active', active);
-    p.classList.remove('enter-next', 'enter-prev');
-    p.inert = !active;
-  });
-  if (current !== -1 && !reducedMotion) {
-    void panel.offsetWidth; // restart the entrance animation
-    panel.classList.add(`enter-${direction}`);
-  }
-  panel.scrollTop = landAt === 'bottom' ? panel.scrollHeight : 0;
-  current = index;
-  lastSwitch = Date.now();
-  hideHint();
-
   tabs.forEach(tab => {
     const on = tab.getAttribute('href') === `#${panel.id}`;
     if (on) tab.setAttribute('aria-current', 'page'); else tab.removeAttribute('aria-current');
@@ -608,6 +590,21 @@ const go = (index, {landAt = 'top', push = true, focus = false} = {}) => {
   nextBtn.querySelector('.pager-label').textContent = next ? next.dataset.title : '';
   prevBtn.setAttribute('aria-label', prev ? `Previous section: ${prev.dataset.title}` : 'Previous section');
   nextBtn.setAttribute('aria-label', next ? `Next section: ${next.dataset.title}` : 'Next section');
+};
+
+/* Swap the visible section */
+const show = (index, {landAt = 'top', push = true, focus = false} = {}) => {
+  const panel = panels[index];
+  panels.forEach((p, i) => {
+    const active = i === index;
+    p.classList.toggle('is-active', active);
+    p.inert = !active;
+  });
+  panel.scrollTop = landAt === 'bottom' ? panel.scrollHeight : 0;
+  current = index;
+  lastSwitch = Date.now();
+  hideHint();
+  markNav(index);
   header.classList.toggle('is-scrolled', panel.scrollTop > 8);
 
   const hash = `#${panel.id}`;
@@ -615,7 +612,101 @@ const go = (index, {landAt = 'top', push = true, focus = false} = {}) => {
   if (focus) panel.focus({preventScroll: true});
 };
 
-const step = (delta, options) => go(current + delta, options);
+/* Chapter curtain: a dark sheet wipes across the stage carrying the next section's number and name,
+   the section is swapped in underneath, then the sheet wipes off the far side as the new section
+   rises in. A gold hairline rides the moving edge. Another switch mid-way cuts straight to it. */
+const stage = $('#stage');
+stage.insertAdjacentHTML('beforeend', `<div class="curtain-wrap" id="curtain" aria-hidden="true">
+  <div class="curtain"><div class="curtain-card">
+    <span class="curtain-ghost"></span>
+    <p class="curtain-kicker"><span></span></p>
+    <p class="curtain-title"><span></span></p>
+  </div></div>
+  <span class="curtain-edge"></span>
+</div>`);
+const curtain = $('#curtain');
+const sheet = $('.curtain', curtain);
+const card = $('.curtain-card', curtain);
+const edge = $('.curtain-edge', curtain);
+const kicker = $('.curtain-kicker span', curtain);
+const chapter = $('.curtain-title span', curtain);
+const ghost = $('.curtain-ghost', curtain);
+const pad = (n) => String(n).padStart(2, '0');
+const SWEEP = 'cubic-bezier(.76, 0, .24, 1)';
+let curtainRun = 0;
+let curtainAnims = [];
+let heading = -1; // the section the curtain is carrying, while it runs
+
+const stopCurtain = () => {
+  curtainRun++;
+  curtainAnims.forEach(a => a.cancel());
+  curtainAnims = [];
+  curtain.classList.remove('is-on');
+  heading = -1;
+};
+
+const playCurtain = (index, options) => {
+  const run = ++curtainRun;
+  const dir = index > current ? 1 : -1;
+  const panel = panels[index];
+  heading = index;
+  markNav(index);
+  lastSwitch = Date.now();
+  hideHint();
+  kicker.textContent = index ? `${pad(index)} / ${pad(panels.length - 1)}` : 'Start';
+  chapter.textContent = panel.dataset.title;
+  ghost.textContent = index ? pad(index) : '';
+  curtain.classList.add('is-on');
+
+  // Moving forward the sheet comes in from the right and leaves to the left; backward, the reverse
+  const open = dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
+  const gone = dir > 0 ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)';
+  const edgePath = [{transform: `translateX(${dir > 0 ? 100 : 0}%)`}, {transform: `translateX(${dir > 0 ? 0 : 100}%)`}];
+  const COVER = 440, HOLD = 170, OFF = 620;
+  const cover = sheet.animate([{clipPath: open}, {clipPath: 'inset(0 0 0 0)'}], {duration: COVER, easing: SWEEP, fill: 'forwards'});
+  curtainAnims = [
+    cover,
+    edge.animate(edgePath, {duration: COVER, easing: SWEEP, fill: 'forwards'}),
+    kicker.animate([{transform: 'translateY(115%)'}, {transform: 'none'}], {duration: 650, delay: 150, easing: Motion.EXPO, fill: 'both'}),
+    chapter.animate([{transform: 'translateY(115%)'}, {transform: 'none'}], {duration: 800, delay: 190, easing: Motion.EXPO, fill: 'both'}),
+    ghost.animate([{opacity: 0, transform: `translateX(${dir * 60}px)`}, {opacity: 1, transform: 'none'}], {duration: 1000, delay: 90, easing: Motion.EXPO, fill: 'both'})
+  ];
+
+  cover.finished.then(() => {
+    if (run !== curtainRun) return;
+    show(index, options);
+    Motion.enter(panel, HOLD + 260);
+    const leave = {duration: OFF, delay: HOLD, easing: SWEEP, fill: 'forwards'};
+    const off = sheet.animate([{clipPath: 'inset(0 0 0 0)'}, {clipPath: gone}], leave);
+    curtainAnims.push(
+      off,
+      edge.animate(edgePath, leave),
+      card.animate([{transform: 'none'}, {transform: `translateX(${-dir * 80}px)`}], leave)
+    );
+    return off.finished.then(() => { if (run === curtainRun) stopCurtain(); });
+  }).catch(() => {}); // a cancelled run is expected when another switch cuts in
+};
+
+const go = (index, options = {}) => {
+  index = Math.max(0, Math.min(panels.length - 1, index));
+  if (heading !== -1) {
+    // Mid-transition: the same target again is ignored, a different one cuts straight to it
+    if (index === heading) return;
+    stopCurtain();
+    if (index !== current) show(index, options); else markNav(index);
+    Motion.enter(panels[index], 0);
+    return;
+  }
+  if (index === current) return;
+  if (current === -1 || !Motion.canAnimate) {
+    show(index, options);
+    Motion.enter(panels[index], 80);
+    return;
+  }
+  playCurtain(index, options);
+};
+
+const step = (delta, options) => go((heading !== -1 ? heading : current) + delta, options);
 const indexOf = (hash) => panels.findIndex(p => `#${p.id}` === hash);
 
 prevBtn.addEventListener('click', () => step(-1, {focus: true}));
@@ -665,7 +756,7 @@ panels.forEach(panel => {
 
   panel.addEventListener('wheel', event => {
     if (panel !== panels[current] || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    if (Date.now() - lastSwitch < 700) return; // let momentum from the last switch die down
+    if (heading !== -1 || Date.now() - lastSwitch < 700) return; // let momentum from the last switch die down
     const down = event.deltaY > 0;
     if ((down && !atBottom(panel)) || (!down && !atTop(panel))) { hideHint(); return; }
     if ((down && pull < 0) || (!down && pull > 0)) pull = 0;
@@ -702,6 +793,21 @@ $('#stage').addEventListener('touchend', event => {
   }
   touchStart = null;
 }, {passive: true});
+
+/* Motion: what rises in each time a section opens (in page order), what lifts in the first time
+   it scrolls into view, and pill buttons whose label rolls on hover. See motion.js. */
+const tag = (selector, kind = '') => document.querySelectorAll(selector).forEach(el => el.setAttribute('data-enter', kind));
+tag('#home .banner img', 'media');
+tag('#home .hero-label, #heroAudience, #home .hero .actions, #heroIntro, #home .hero-recent, #heroChips, #home .hero-meta');
+tag('#heroTitle', 'words');
+tag('#diorama', 'float');
+tag('.section-head .label, .section-head > p, #about [data-num] > .label, #about .about-text, #contact .contact > p');
+tag('.section-head h2, #about [data-num] > h2, #contact .contact > h2', 'words');
+tag('#contact .deco-band img', 'media');
+tag('.deco', 'fade');
+Motion.reveal(document.querySelectorAll(`.tour-link, .service, .step, .sub-head, .track-switch, .mission, .tool, .game, .more-link,
+  .art-feature, .art-card, .now-item, .job, #skillsPanel > div, .about-art, #facts > div, .inquiry, .contact-direct, .panel-end`));
+Motion.roll(document.querySelectorAll('a.btn, button.btn:not(#formSubmit)'));
 
 const startIndex = indexOf(location.hash);
 go(startIndex === -1 ? 0 : startIndex, {push: false});

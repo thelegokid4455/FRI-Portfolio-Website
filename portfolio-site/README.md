@@ -15,6 +15,10 @@ The main editable content is in **`content.js`**. You can change:
 
 The layout and design are in **`index.html`** and **`styles.css`**. After changing either of those (or `content.js` / `script.js`), bump the `?v=` number on their links in `index.html` so browsers fetch the new version.
 
+### Motion
+
+**`motion.js`** holds the shared animation helpers. In `script.js` (and `project.js`), elements tagged `data-enter` rise in each time their section opens, in page order (`data-enter="words"` makes a heading rise word by word); the elements passed to `Motion.reveal` lift in the first time they scroll into view. Switching sections plays the chapter curtain (`playCurtain` in `script.js`). Visitors who ask their system to reduce motion get none of it: sections switch instantly and everything is shown in place.
+
 ### Project images
 
 Set `image` (and `imageAlt`) on a project in `content.js`. Use real images (WebP) around 1200–1600px wide; small images (320px) look blurry on large screens. Only add `kind` / `status` badges you can confirm.
